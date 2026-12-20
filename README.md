@@ -1,10 +1,10 @@
-# TabAgent
+# TabSpirit
 
 **The personal AI agent that lives in your browser tab.**
 
-### ▶ [Try it live — demo mode, no API key needed](https://shunichi19990314-oss.github.io/tabagent/)
+### ▶ [Try it live — demo mode, no API key needed](https://shunichi19990314-oss.github.io/tabspirit/)
 
-![TabAgent approval card](docs/screenshot.png)
+![TabSpirit approval card](docs/screenshot.png)
 
 No install. No server. No account. Open a tab, and you have an agent that can
 calculate, remember, search, read files, set reminders, and even talk to
@@ -13,7 +13,7 @@ explicit approval.
 
 > Self-hosted agents like OpenClaw proved people want an assistant that
 > *acts*, not just chats. But they ask you to run a gateway on your machine
-> and hand it your accounts. TabAgent takes the opposite bet: the browser
+> and hand it your accounts. TabSpirit takes the opposite bet: the browser
 > already is a sandboxed runtime with files, clipboard, notifications, USB,
 > HID, Bluetooth and Serial APIs. The agent should live there.
 
@@ -85,7 +85,7 @@ Open **Settings**, turn off demo mode, and pick a provider:
 
 ## Security model
 
-TabAgent is designed so that a compromised or hallucinating model can do
+TabSpirit is designed so that a compromised or hallucinating model can do
 very little damage:
 
 1. **No server, no accounts.** Nothing to breach; your data never leaves the
@@ -142,7 +142,7 @@ npm run preview   # serve the build
 
 ## 日本語サマリー
 
-TabAgentは、ブラウザのタブの中だけで動くパーソナルAIエージェントです。
+TabSpiritは、ブラウザのタブの中だけで動くパーソナルAIエージェントです。
 インストールもサーバーもアカウントも不要。APIキーは自分のものを持ち込み
 （Geminiの無料枠でもOK）、キーもメモリも会話もブラウザの外に出ません。
 
