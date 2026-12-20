@@ -52,13 +52,21 @@ reminders, and a multi-step showcase — before adding a key.
 
 Open **Settings**, turn off demo mode, and pick a provider:
 
-| Provider | Notes |
+36 provider presets, grouped in the settings picker:
+
+| Group | Providers |
 |---|---|
-| Google Gemini | Free tier from Google AI Studio; OpenAI-compatible endpoint |
-| OpenAI | Your OpenAI API key |
-| OpenRouter | Many models behind one key |
-| Ollama (local) | Fully local; start with `OLLAMA_ORIGINS=*` for CORS |
+| Major labs | Google Gemini (free tier), OpenAI, Anthropic Claude, xAI Grok, Mistral, DeepSeek, Perplexity |
+| Fast inference | Groq, Cerebras, SambaNova, Fireworks, Together, NVIDIA NIM, Hyperbolic |
+| Aggregators | OpenRouter (incl. `:free` models), Hugging Face, GitHub Models, SiliconFlow, Novita, Venice, Chutes |
+| Chinese labs | Moonshot Kimi, Zhipu GLM, Alibaba Qwen, MiniMax, StepFun, 01.AI Yi |
+| Free / no key | Pollinations |
+| Local / self-hosted | Ollama, LM Studio, llama.cpp, Jan, vLLM, LiteLLM Proxy |
 | Custom | Any OpenAI-compatible endpoint with tool calling + streaming |
+
+Model names are editable per provider, so new models work without an update.
+Note: a provider must allow browser (CORS) calls and support tool calling for
+the full agent loop; a few presets (Perplexity, Pollinations) may be chat-only.
 
 ## Features
 

@@ -4,7 +4,12 @@ import { runAgent, type ToolEvent } from './agent';
 import { t, type Lang } from './i18n';
 import { escapeHtml, renderMarkdown } from './markdown';
 import { MockModelClient } from './mock';
-import { OpenAiCompatibleClient, PROVIDER_PRESETS } from './providers';
+import {
+  OpenAiCompatibleClient,
+  PROVIDER_CATEGORY_LABELS,
+  PROVIDER_PRESETS,
+  type ProviderCategory,
+} from './providers';
 import { ALL_SKILLS, type ToolContext } from './skills';
 import { browserStore, loadJson, saveJson } from './storage';
 import type { AuditEntry, ChatMessage, Settings } from './types';
@@ -374,9 +379,19 @@ function renderSettings(): HTMLElement {
         <div class="field">
           <label>${esc(s.provider)}</label>
           <select data-field="provider">
-            ${PROVIDER_PRESETS.map(
-              (p) => `<option value="${p.id}" ${p.id === settings.provider ? 'selected' : ''}>${esc(p.label)}</option>`,
-            ).join('')}
+            ${(Object.keys(PROVIDER_CATEGORY_LABELS) as ProviderCategory[])
+              .map((cat) => {
+                const items = PROVIDER_PRESETS.filter((p) => p.category === cat);
+                if (items.length === 0) return '';
+                const options = items
+                  .map(
+                    (p) =>
+                      `<option value="${p.id}" ${p.id === settings.provider ? 'selected' : ''}>${esc(p.label)}</option>`,
+                  )
+                  .join('');
+                return `<optgroup label="${esc(PROVIDER_CATEGORY_LABELS[cat][lang])}">${options}</optgroup>`;
+              })
+              .join('')}
           </select>
           <div class="hint" data-role="hint"></div>
         </div>
