@@ -41,7 +41,7 @@ export interface Settings {
   baseUrl: string;
   apiKey: string;
   model: string;
-  demoMode: boolean;
+  demoMode?: boolean; // legacy, ignored
 }
 
 export interface AuditEntry {

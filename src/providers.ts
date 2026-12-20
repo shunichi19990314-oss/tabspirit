@@ -206,7 +206,7 @@ export const PROVIDER_PRESETS: ProviderPreset[] = [
   {
     id: 'pollinations', label: 'Pollinations (free)', category: 'free',
     baseUrl: 'https://text.pollinations.ai/openai',
-    defaultModel: 'openai', needsKey: false, auth: 'none',
+    defaultModel: 'openai-fast', needsKey: false, auth: 'none',
     hint: h('Free, no key. Tool calling may be limited.', '無料・キー不要。ツール呼び出しは制限される場合があります。'),
   },
   // --- Local ---

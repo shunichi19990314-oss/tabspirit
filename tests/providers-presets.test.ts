@@ -7,7 +7,6 @@ const base: Settings = {
   baseUrl: 'https://api.openai.com/v1',
   apiKey: 'test-key',
   model: 'gpt-4o-mini',
-  demoMode: false,
 };
 
 describe('provider presets', () => {

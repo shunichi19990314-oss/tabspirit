@@ -2,7 +2,7 @@
 
 **The personal AI agent that lives in your browser tab.**
 
-### ▶ [Try it live — demo mode, no API key needed](https://shunichi19990314-oss.github.io/tabspirit/)
+### ▶ [Try it live — free, no API key needed](https://shunichi19990314-oss.github.io/tabspirit/)
 
 ![TabSpirit approval card](docs/screenshot.png)
 
@@ -36,21 +36,20 @@ explicit approval.
 
 ## Quick start
 
-### Demo mode (no API key)
+### No API key needed
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the printed URL. Demo mode is on by default: a scripted model drives the
-*real* agent loop, tools, and approval cards, so you can try everything —
-calculations, memory notes, Wikipedia search, file creation with approval,
-reminders, and a multi-step showcase — before adding a key.
+Open the printed URL and just talk: TabSpirit starts on the free
+[Pollinations](https://pollinations.ai) provider, so it works immediately
+with no key and no account.
 
 ### Bring your own key
 
-Open **Settings**, turn off demo mode, and pick a provider:
+Want a stronger model? Open **Settings** and pick a provider:
 
 36 provider presets, grouped in the settings picker:
 
@@ -118,7 +117,7 @@ src/
   config.ts     Product name/tagline (single place to rename)
   agent.ts      Agent loop: model -> approval gate -> tools -> model
   providers.ts  OpenAI-compatible streaming client (SSE, tool-call deltas)
-  mock.ts       Scripted demo model (same interface as real providers)
+  mock.ts       Scripted model used by the test suite
   skills.ts     Skill registry + built-in skills/tools
   calculator.ts Safe arithmetic parser
   markdown.ts   Safe markdown-ish renderer
