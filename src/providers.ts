@@ -207,7 +207,7 @@ export const PROVIDER_PRESETS: ProviderPreset[] = [
     id: 'pollinations', label: 'Pollinations (free)', category: 'free',
     baseUrl: 'https://text.pollinations.ai/openai',
     defaultModel: 'openai-fast', needsKey: false, auth: 'none',
-    hint: h('Free, no key. Tool calling may be limited.', '無料・キー不要。ツール呼び出しは制限される場合があります。'),
+    hint: h('Free, no key. Chat only — tools need a key provider.', '無料・キー不要。チャットのみ（ツールはキーありプロバイダで）。'),
   },
   // --- Local ---
   {
@@ -397,19 +397,27 @@ export class OpenAiCompatibleClient implements ModelClient {
     if (!base) throw new Error('Base URL is not set. Open Settings and configure a provider.');
     if (!this.settings.model) throw new Error('Model name is not set. Open Settings.');
 
-    let res: Response;
-    try {
-      res = await fetch(`${base}/chat/completions`, {
+    const doFetch = (withTools: boolean) =>
+      fetch(`${base}/chat/completions`, {
         method: 'POST',
         signal: req.signal,
         headers: buildHeaders(this.settings),
         body: JSON.stringify({
           model: this.settings.model,
           messages: toWireMessages(req.messages),
-          ...(req.tools.length > 0 ? { tools: req.tools, tool_choice: 'auto' } : {}),
+          ...(withTools && req.tools.length > 0 ? { tools: req.tools, tool_choice: 'auto' } : {}),
           stream: true,
         }),
       });
+
+    let res: Response;
+    try {
+      res = await doFetch(true);
+      // Some free providers (e.g. Pollinations) reject tool-bearing
+      // requests outright; fall back to plain chat instead of failing.
+      if (!res.ok && req.tools.length > 0 && (res.status === 400 || res.status === 422)) {
+        res = await doFetch(false);
+      }
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') throw err;
       throw new Error(
