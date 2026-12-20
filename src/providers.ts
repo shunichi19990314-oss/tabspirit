@@ -412,7 +412,7 @@ export class OpenAiCompatibleClient implements ModelClient {
 
     let res: Response;
     try {
-      res = await doFetch(true);
+      res = await doFetch(this.settings.provider !== 'pollinations');
       // Some free providers (e.g. Pollinations) reject tool-bearing
       // requests outright; fall back to plain chat instead of failing.
       if (!res.ok && req.tools.length > 0 && (res.status === 400 || res.status === 422)) {

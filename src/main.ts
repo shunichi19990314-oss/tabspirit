@@ -40,6 +40,9 @@ let settings: Settings = loadJson<Settings>(store, 'settings', {
 });
 // Migrate away from the removed demo mode: anyone who had it on (or never
 // entered a key for a key-required provider) lands on the free provider.
+if (settings.provider === 'pollinations' && settings.model === 'openai') {
+  settings = { ...settings, model: FREE_PRESET.defaultModel };
+}
 if (settings.demoMode || (!settings.apiKey && settings.provider !== FREE_PRESET.id &&
     PROVIDER_PRESETS.find((p) => p.id === settings.provider)?.needsKey)) {
   settings = { provider: FREE_PRESET.id, baseUrl: FREE_PRESET.baseUrl, apiKey: '', model: FREE_PRESET.defaultModel };
